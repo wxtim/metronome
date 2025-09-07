@@ -1,6 +1,6 @@
 # My Metronome
 
-[Go to the metronome](https://wxtim.github.io/metronome)
+[Go to the metronome](https://wxtim.github.io/metronome/index.html)
 
 I wanted a metronome to do a couple of things not well handled by current metronomes online.
 
