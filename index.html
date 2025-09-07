@@ -15,17 +15,17 @@
             <td>Beats Per Minute</td>
             <td>
                 <!-- Max is set by length of audio files -->
-                <input type="number" id="bpm" name="bpm" min="30" max="175">
+                <input type="number" id="bpm" name="bpm" min="30" max="175", placeholder="90">
             </td>
         </tr><tr>
             <td>Meter (1/N)</td>
             <td>
-                <input type="number" id="meter" name="bpm" min="2" max="30">
+                <input type="number" id="meter" name="bpm" min="2" max="30", placeholder="4">
             </td>
         </tr><tr>
             <td>N/8 Bars will be silenced</td>
             <td>
-                <input type="number" id="cutout" name="cutout" min="0" max="8">
+                <input type="number" id="cutout" name="cutout" min="0" max="50", placeholder="0">
             </td>
         </tr>
         <!-- <tr>
@@ -49,14 +49,10 @@
         var snare = new Audio('sounds/snare.wav')
         var tom = new Audio('sounds/tom.wav')
         var playing = false
-        var count_of_cycles = 0
-        var total_speedup = 0
 
         const mspm = 60000
-        const bpmInput = document.getElementById("bpm")
         const playButton = document.getElementById("play");
-        const stopButton = document.getElementById("stop");
-        console.log(bpm)
+
         // Start and stop with buttons
         playButton.addEventListener("click", function () {
             if (playing == true) {
@@ -66,30 +62,32 @@
             }
         });
 
-        // Start and stop with spacebar
-        window.onkeypress = function(event) {
-            if (event.which == 32 & playing == false) {
-                play()
-            } else if (event.which == 32) {
-                stop()
-            }
-        }
+        // Having problems with making the two things not interfere:
+        // // Start and stop with spacebar
+        // window.onkeypress = function(event) {
+        //     if (event.which == 32 & playing == false) {
+        //         play()
+        //     } else if (event.which == 32) {
+        //         stop()
+        //     }
+        // }
 
         async function sleep(ms) {
             await new Promise((resolve) => setTimeout(resolve, ms));
         }
 
         async function play() {
-            if (playing == true) {return}
             playing = true
 
             while (playing == true) {
-                var bpm = document.getElementById("bpm").valueAsNumber
-                var meter = document.getElementById("meter").valueAsNumber
-                var cutout = document.getElementById("cutout").valueAsNumber
+                var bpm = document.getElementById("bpm").valueAsNumber | 90
+                var meter = document.getElementById("meter").valueAsNumber | 4
+                var cutout = document.getElementById("cutout").valueAsNumber | 0
 
                 var skip = false
-                if (cutout != 0 & Math.random() < cutout / 8 ) {
+                const cutout_percent = cutout / 100
+                console.log(cutout_percent)
+                if (cutout != 0 & Math.random() < cutout_percent ) {
                     skip = true
                 }
 
@@ -134,8 +132,6 @@
         h1 {
             text-align: center;
         }
-
-
 
         @media screen and (orientation: portrait) {
         /* @media screen and (max-width: 768px) { */
