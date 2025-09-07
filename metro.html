@@ -6,20 +6,16 @@
     <title>Making Sound</title>
 </head>
 
-<body>
-    <h1>Simple Metronome</h1>
-    <p>n.b. Use spacebar to press play or pause</p>
+<body><div class="box">
+    <h1>Metronome</h1>
+    <button id="play">⏯️</button>
+    <br><br>
     <table>
-        <tr>
-            <td colspan="2">
-                <button id="play">Play</button>
-                <button id="stop">Stop</button>
-            </td>
-        </tr>
         <tr>
             <td>Beats Per Minute</td>
             <td>
-                <input type="number" id="bpm" name="bpm" min="30" max="300">
+                <!-- Max is set by length of audio files -->
+                <input type="number" id="bpm" name="bpm" min="30" max="175">
             </td>
         </tr><tr>
             <td>Meter (1/N)</td>
@@ -31,7 +27,8 @@
             <td>
                 <input type="number" id="cutout" name="cutout" min="0" max="8">
             </td>
-        </tr><tr>
+        </tr>
+        <!-- <tr>
             <td>Speedup after N bars</td>
             <td>
                 <input type="number" id="speedup" name="speedup" min="0" max="16">
@@ -43,14 +40,14 @@
             <td>
                 <input type="number" id="speedupby" name="speedupby" min="0" max="30">
             </td>
-        </tr>
+        </tr> -->
     </table>
 
     <script src=https://cdnjs.cloudflare.com/ajax/libs/mathjs/3.3.0/math.min.js></script>
     <script>
         
-        var snare = new Audio('sounds/snare.mp3')
-        var tom = new Audio('sounds/tom.mp3')
+        var snare = new Audio('sounds/snare.wav')
+        var tom = new Audio('sounds/tom.wav')
         var playing = false
         var count_of_cycles = 0
         var total_speedup = 0
@@ -62,10 +59,11 @@
         console.log(bpm)
         // Start and stop with buttons
         playButton.addEventListener("click", function () {
-            play()
-        });
-        stopButton.addEventListener("click", function () {
-            stop()
+            if (playing == true) {
+                stop()
+            } else {
+                play()
+            }
         });
 
         // Start and stop with spacebar
@@ -89,21 +87,13 @@
                 var bpm = document.getElementById("bpm").valueAsNumber
                 var meter = document.getElementById("meter").valueAsNumber
                 var cutout = document.getElementById("cutout").valueAsNumber
-                var speedup = document.getElementById("speedup").valueAsNumber
-                var speedupby = 0
 
                 var skip = false
                 if (cutout != 0 & Math.random() < cutout / 8 ) {
                     skip = true
                 }
 
-                var wait = mspm / bpm - total_speedup
-
-                if (wait < 400) {
-                    wait = mspm / bpm
-                }
-
-                console.log(wait)
+                var wait = mspm / bpm
                 for (let i = 0; i < meter; i++) {
                     if (i == 0) {
                         if (skip == false) {tom.play()}
@@ -112,11 +102,6 @@
                         if (skip == false) {snare.play()}
                         await sleep(wait)
                     }
-                }
-                if (speedup != 0 & count_of_cycles % speedup == 0) {
-                    
-                    total_speedup += document.getElementById("speedupby").valueAsNumber
-                    count_of_cycles += 1
                 }
             }
         }
@@ -128,6 +113,63 @@
 
     </script>
 
-</body>
+    <style>
+        html {
+            font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            text-align: center;
+        }
+        button {
+            background-color: #fff0;
+            border-style: none;
+            text-align: center;
+        }
+        .box {
+            background-color:cadetblue;
+            align-content: center;
+            padding: 20px;
+            border-radius: 20px;
+            border-style: solid;
+            border-color: darkgreen;
+        }
+        h1 {
+            text-align: center;
+        }
+
+
+
+        @media screen and (orientation: portrait) {
+        /* @media screen and (max-width: 768px) { */
+
+            /* Styles for screens up to 768px width */
+            html {
+                font-size: 300%
+            }
+            button {
+                font-size: 300%;
+            }
+            input {
+                font-size: 300%;
+                width: 4em;
+
+            }
+        }
+
+        @media screen and (orientation: landscape) {
+            /* Styles for landscape orientation */
+            html {
+                font-size: larger;
+            }
+            button {
+                font-size: 60px;
+            }
+            input {
+                font-size: larger;
+                width: 4em;
+            }
+
+        }
+    </style>
+
+</div></body>
 
 </html>
