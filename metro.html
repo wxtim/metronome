@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="utf-8">
+    <title>Making Sound</title>
+</head>
+
+<body>
+    <h1>Simple Metronome</h1>
+    <button id="play">Play</button>
+    <button id="stop">Stop</button>
+
+    <script>
+        var snare = new Audio('sounds/untitled.mp3')
+        var tom = new Audio('sounds/tom.mp3')
+        var playing = false
+        const playButton = document.getElementById("play");
+        const stopButton = document.getElementById("stop");
+
+        // Start and stop with buttons
+        playButton.addEventListener("click", function () {
+            play()
+        });
+        stopButton.addEventListener("click", function () {
+            stop()
+        });
+
+        // Start and stop with spacebar
+        window.onkeypress = function(event) {
+            if (event.which == 32 & playing === false) {
+                play()
+            } else if (event.which == 32) {
+                stop()
+            }
+        }
+
+        async function sleep(ms) {
+            await new Promise((resolve) => setTimeout(resolve, ms));
+        }
+
+        async function play() {
+            playing = true
+            while (playing === true) {
+                await sleep(200)
+                tom.play()
+            }
+        }
+
+        async function stop() {
+            playing = false
+        }
+
+
+    </script>
+
+</body>
+
+</html>
